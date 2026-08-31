@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 680" width="860" height="680" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4caf50"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="430" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">cloud-db-backup — Architecture Overview</text>
+
+  <!-- User -->
+  <rect x="60" y="80" width="120" height="50" rx="8" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+  <text x="120" y="110" text-anchor="middle" font-size="14" fill="#333">User (CLI)</text>
+
+  <!-- main.py -->
+  <rect x="280" y="80" width="180" height="60" rx="10" fill="#e8f4f8" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="370" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">main.py</text>
+  <text x="370" y="122" text-anchor="middle" font-size="11" fill="#666">CLI Entry Point</text>
+
+  <!-- User -> main.py -->
+  <line x1="180" y1="105" x2="278" y2="105" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="230" y="98" text-anchor="middle" font-size="10" fill="#888">input</text>
+
+  <!-- ConnectionFactory -->
+  <rect x="50" y="200" width="180" height="60" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="140" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">ConnectionFactory</text>
+  <text x="140" y="242" text-anchor="middle" font-size="10" fill="#666">Factory pattern · pyodbc</text>
+
+  <!-- main -> ConnectionFactory -->
+  <line x1="310" y1="142" x2="180" y2="198" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- MSSQL -->
+  <rect x="30" y="310" width="90" height="40" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+  <text x="75" y="335" text-anchor="middle" font-size="12" fill="#333">MSSQL</text>
+
+  <!-- MySQL -->
+  <rect x="140" y="310" width="90" height="40" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+  <text x="185" y="335" text-anchor="middle" font-size="12" fill="#333">MySQL</text>
+
+  <!-- ConnectionFactory -> DBs -->
+  <line x1="110" y1="262" x2="75" y2="308" stroke="#82b366" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="170" y1="262" x2="185" y2="308" stroke="#82b366" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- APPConfig -->
+  <rect x="50" y="410" width="180" height="60" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text x="140" y="435" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">APPConfig</text>
+  <text x="140" y="452" text-anchor="middle" font-size="10" fill="#666">python-dotenv · .env</text>
+
+  <!-- main -> APPConfig (dashed) -->
+  <line x1="290" y1="142" x2="140" y2="408" stroke="#d6b656" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+
+  <!-- GoogleDriveImpl -->
+  <rect x="530" y="80" width="200" height="60" rx="10" fill="#e8f5e9" stroke="#4caf50" stroke-width="2"/>
+  <text x="630" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">GoogleDriveImpl</text>
+  <text x="630" y="122" text-anchor="middle" font-size="10" fill="#666">google-api-python-client</text>
+
+  <!-- main -> GoogleDriveImpl -->
+  <line x1="462" y1="100" x2="528" y2="100" stroke="#4caf50" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- GoogleApiSecurityImpl -->
+  <rect x="530" y="200" width="200" height="60" rx="10" fill="#fce4ec" stroke="#e57373" stroke-width="2"/>
+  <text x="630" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">GoogleApiSecurityImpl</text>
+  <text x="630" y="242" text-anchor="middle" font-size="10" fill="#666">google-auth-oauthlib · OAuth 2.0</text>
+
+  <!-- GoogleDriveImpl -> GoogleApiSecurityImpl -->
+  <line x1="630" y1="142" x2="630" y2="198" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- google_api_credentials.json -->
+  <rect x="530" y="310" width="200" height="50" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="630" y="330" text-anchor="middle" font-size="11" fill="#666">google_api_credentials.json</text>
+  <text x="630" y="346" text-anchor="middle" font-size="10" fill="#999">(client secrets)</text>
+
+  <!-- GoogleApiSecurityImpl -> credentials (dashed) -->
+  <line x1="630" y1="262" x2="630" y2="308" stroke="#d6b656" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+
+  <!-- storage.json -->
+  <rect x="770" y="310" width="160" height="50" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="850" y="330" text-anchor="middle" font-size="11" fill="#666">storage.json</text>
+  <text x="850" y="346" text-anchor="middle" font-size="10" fill="#999">(OAuth token cache)</text>
+
+  <!-- GoogleApiSecurityImpl -> storage.json (dashed) -->
+  <line x1="732" y1="240" x2="768" y2="320" stroke="#d6b656" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+
+  <!-- Google Drive API (cloud) -->
+  <rect x="770" y="80" width="160" height="50" rx="25" fill="#e8f5e9" stroke="#4caf50" stroke-width="2"/>
+  <text x="850" y="102" text-anchor="middle" font-size="11" fill="#333">Google Drive API</text>
+  <text x="850" y="118" text-anchor="middle" font-size="10" fill="#666">(cloud)</text>
+
+  <!-- GoogleDriveImpl -> Google Drive API -->
+  <line x1="732" y1="110" x2="768" y2="105" stroke="#4caf50" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="750" y="95" text-anchor="middle" font-size="10" fill="#4caf50" font-weight="bold">.bak files</text>
+
+  <!-- FileManagerImpl -->
+  <rect x="50" y="530" width="180" height="50" rx="10" fill="#f3e5f5" stroke="#9c27b0" stroke-width="2"/>
+  <text x="140" y="552" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">FileManagerImpl</text>
+  <text x="140" y="568" text-anchor="middle" font-size="10" fill="#666">path helpers · stdlib</text>
+
+  <!-- main -> FileManagerImpl -->
+  <line x1="300" y1="142" x2="140" y2="528" stroke="#9c27b0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Config note -->
+  <rect x="280" y="410" width="220" height="55" rx="6" fill="#f9f9f9" stroke="#ccc" stroke-width="1"/>
+  <text x="290" y="428" font-size="10" fill="#888">All config from .env (git-ignored)</text>
+  <text x="290" y="444" font-size="10" fill="#888">SCREAMING_SNAKE_CASE vars</text>
+  <text x="290" y="458" font-size="10" fill="#888">Loaded at startup via python-dotenv</text>
+
+  <!-- Legend -->
+  <rect x="530" y="410" width="240" height="175" rx="8" fill="#f9f9f9" stroke="#ccc" stroke-width="1"/>
+  <text x="545" y="430" font-size="12" font-weight="bold" fill="#333">Legend</text>
+
+  <rect x="545" y="442" width="14" height="10" rx="2" fill="#e8f5e9" stroke="#4caf50" stroke-width="1"/>
+  <text x="565" y="451" font-size="10" fill="#555">Google Drive integration</text>
+
+  <rect x="545" y="460" width="14" height="10" rx="2" fill="#fce4ec" stroke="#e57373" stroke-width="1"/>
+  <text x="565" y="469" font-size="10" fill="#555">Google OAuth / Authentication</text>
+
+  <rect x="545" y="478" width="14" height="10" rx="2" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+  <text x="565" y="487" font-size="10" fill="#555">Database connections</text>
+
+  <rect x="545" y="496" width="14" height="10" rx="2" fill="#d5e8d4" stroke="#82b366" stroke-width="1"/>
+  <text x="565" y="505" font-size="10" fill="#555">Database drivers (MSSQL / MySQL)</text>
+
+  <rect x="545" y="514" width="14" height="10" rx="2" fill="#fff2cc" stroke="#d6b656" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="565" y="523" font-size="10" fill="#555">Config / secrets (git-ignored)</text>
+
+  <rect x="545" y="532" width="14" height="10" rx="2" fill="#f3e5f5" stroke="#9c27b0" stroke-width="1"/>
+  <text x="565" y="541" font-size="10" fill="#555">File &amp; path helpers</text>
+
+  <!-- Footer -->
+  <text x="430" y="640" text-anchor="middle" font-size="10" fill="#999">Editable source: docs/architecture.drawio | Created with draw.io</text>
+</svg>
